@@ -1,6 +1,6 @@
-script_name("Auto Inmortal Estable")
+script_name("GMC")
 script_author("Kaizer")
-script_version("1.3.0")
+script_version("1.0")
 
 local activo = false
 
@@ -10,12 +10,12 @@ function main()
     
     sampRegisterChatCommand("chh", function()
         activo = not activo
-        local mensaje = activo and "{00ff00}[GodMode]: Activado" or "{ff0000}[GodMode]: Desactivado"
+        local mensaje = activo and "{00ff00}[GMC]: Activado" or "{ff0000}[GMC]: Desactivado"
         sampAddChatMessage(mensaje, -1)
     end)
     
     while true do
-        wait(10) -- Un delay pequeño de 10ms evita que el script sature el CPU y crashee
+        wait(10)
         if activo and isCharInAnyCar(PLAYER_PED) then
             local veh = storeCarCharIsInNoSave(PLAYER_PED)
             
